@@ -32,3 +32,4 @@ obj
 
 # Styles Generated Code
 *.scss.ts
+REACT_APP_API_KEY
