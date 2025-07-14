@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "nplsfront-client-side-solution",
+    "id": "86b9ce88-1874-447f-9eac-7665cf2110eb",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.16.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "nplsfront description"
+      },
+      "longDescription": {
+        "default": "nplsfront description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "nplsfront Feature",
+        "description": "The feature that activates elements of the nplsfront solution.",
+        "id": "bb69cbff-e3d6-4689-b7fe-3b3fe3917f0d",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/nplsfront.sppkg"
+  }
+}

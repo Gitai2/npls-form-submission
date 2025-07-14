@@ -1,0 +1,21 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "16.15.0",
+    "sdksVersions": {
+      "@microsoft/microsoft-graph-client": "3.0.2",
+      "@microsoft/teams-js": "2.4.1"
+    },
+    "version": "1.16.1",
+    "libraryName": "nplsfront",
+    "libraryId": "86b9ce88-1874-447f-9eac-7665cf2110eb",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "nplsfront",
+    "solutionShortDescription": "nplsfront description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "webpart"
+  }
+}
