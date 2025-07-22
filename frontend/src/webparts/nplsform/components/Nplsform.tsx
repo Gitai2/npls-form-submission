@@ -9,13 +9,22 @@ import {
 } from '@fluentui/react';
 import { Checkbox } from '@fluentui/react/lib/Checkbox';
 
+import {
+  API_BASE_URL,
+  GETQUESTIONS_KEY,
+  FUNCTION_KEY,
+  SAS_KEY
+} from '../../../config'; // adjust the path if needed
+
 const NplsForm: React.FC = () => {
   const [groupedQuestions, setGroupedQuestions] = React.useState<{ [section: string]: IQuestion[] }>({});
   const [sectionTitles, setSectionTitles] = React.useState<string[]>([]);
   const [currentSectionIndex, setCurrentSectionIndex] = React.useState(0);
+
   const [answers, setAnswers] = React.useState<{
     [key: string]: { answerText?: string; attachmentUrl?: string; filename?: string }
   }>({});
+
   const [saving, setSaving] = React.useState(false);
   const [formId, setFormId] = React.useState<string>('');
   const questionnaireId = 'qnr_001';
@@ -23,12 +32,14 @@ const NplsForm: React.FC = () => {
   React.useEffect(() => {
     const fetchQuestions = async () => {
       try {
-        const res = await fetch(`https://function-getquestions-npls.azurewebsites.net/api/Function_GetQuestions_NPLS?code=Am4_QZ5mnJfPCEI3r3rxA-rnGAvc3WkcTPxe1En8YIyBAzFuNHzPyw==&questionnaireid=${questionnaireId}`);
+        const res = await fetch(
+          `${API_BASE_URL}/api/Function_GetQuestions_NPLS?code=${GETQUESTIONS_KEY}&questionnaireid=${questionnaireId}`
+        );
         if (!res.ok) throw new Error(`Failed to fetch questions: ${res.statusText}`);
         const data = await res.json();
 
         const grouped: { [section: string]: IQuestion[] } = {};
-        data.sections.forEach((section: { sectionName: string, questions: IQuestion[] }) => {
+        data.sections.forEach((section: { sectionName: string; questions: IQuestion[] }) => {
           grouped[section.sectionName] = section.questions;
         });
 
@@ -52,7 +63,9 @@ const NplsForm: React.FC = () => {
 
     try {
       const sasRes = await fetch(
-        `https://function-getquestions-npls.azurewebsites.net/api/Function_GenerateSASURL_NPLS?formId=${formId}&questionId=${questionId}&filename=${encodeURIComponent(file.name)}&code=ffPeHRrlb0xFBXZepcGHrBlAVyBvbVUvR-SSRaJPHyawAzFukjFdJw==`
+        `${API_BASE_URL}/api/Function_GenerateSASURL_NPLS?formId=${formId}&questionId=${questionId}&filename=${encodeURIComponent(
+          file.name
+        )}&code=${SAS_KEY}`
       );
       if (!sasRes.ok) throw new Error(`Failed to get SAS URL: ${sasRes.statusText}`);
 
@@ -140,7 +153,7 @@ const NplsForm: React.FC = () => {
     };
 
     try {
-      const res = await fetch('https://function-getquestions-npls.azurewebsites.net/api/Function_SaveAnswers_NPLS?code=Am4_QZ5mnJfPCEI3r3rxA-rnGAvc3WkcTPxe1En8YIyBAzFuNHzPyw==', {
+      const res = await fetch(`${API_BASE_URL}/api/Function_SaveAnswers_NPLS?code=${FUNCTION_KEY}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -153,8 +166,8 @@ const NplsForm: React.FC = () => {
 
       alert(`✅ Form submitted! Form ID: ${formId}`);
     } catch (err) {
-      console.error("❌ Submission error:", err);
-      alert("❌ Submission failed.");
+      console.error('❌ Submission error:', err);
+      alert('❌ Submission failed.');
     } finally {
       setSaving(false);
     }
@@ -171,7 +184,7 @@ const NplsForm: React.FC = () => {
               {renderQuestionInput(q)}
               {q.needsAttachment && (
                 <>
-                  <input type="file" onChange={(e) => handleFileUpload(e, q.questionID)} />
+                  <input type="file" onChange={e => handleFileUpload(e, q.questionID)} />
                   {answers[q.questionID]?.filename && (
                     <div>📎 Uploaded: {answers[q.questionID].filename}</div>
                   )}
