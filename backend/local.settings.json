@@ -11,6 +11,8 @@
     "SQL_USER": "gitaiadmin",
     "SQL_PASSWORD": "@WSX3edc4rfv",
     "SQL_DATABASE": "MyFreeDB",
-    "BLOB_CONTAINER":"nplsuploads"
+    "BLOB_CONTAINER":"nplsuploads",
+    "STORAGE_ACCOUNT_KEY":"TZBj3WbKQfgg9tnPnYINn4T9xG7xzy8l3mYPFMoN85Ij4h8XEeF3Pgchwpgyre5SQQr/bkaVQUJO+AStFH8YbA==",
+"STORAGE_ACCOUNT_NAME":"nplsstorage123"
   }
 }
