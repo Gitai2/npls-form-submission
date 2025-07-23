@@ -1,7 +1,7 @@
 import logging
 import azure.functions as func
 import os
-from azure.storage.blob import BlobSasPermissions, generate_blob_sas, BlobServiceClient
+from azure.storage.blob import BlobSasPermissions, generate_blob_sas
 from datetime import datetime, timedelta
 import urllib.parse
 
@@ -23,10 +23,10 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
             return func.HttpResponse("❌ Environment variables not set", status_code=500)
 
         # Construct blob name safely
-        safe_filename = urllib.parse.quote(filename)
+        safe_filename = urllib.parse.quote(filename, safe='')  # fully encode
         blob_name = f"{form_id}_{question_id}_{safe_filename}"
 
-        # Parse connection string
+        # Extract account credentials
         account_name, account_key = extract_account_credentials(storage_conn)
         if not account_name or not account_key:
             return func.HttpResponse("❌ Could not extract account credentials", status_code=500)
@@ -37,11 +37,11 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
             container_name=container_name,
             blob_name=blob_name,
             account_key=account_key,
-            permission=BlobSasPermissions(read=True, write=True, create=True),
-            expiry=datetime.utcnow() + timedelta(hours=1)
+            permission=BlobSasPermissions(write=True, create=True),
+            expiry=datetime.utcnow() + timedelta(minutes=15)
         )
 
-        # Compose SAS URL
+        # Compose full URL
         blob_url = f"https://{account_name}.blob.core.windows.net/{container_name}/{blob_name}?{sas_token}"
         logging.info(f"✅ SAS URL created: {blob_url}")
         return func.HttpResponse(blob_url, status_code=200)

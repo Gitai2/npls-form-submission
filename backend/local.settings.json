@@ -1,7 +1,7 @@
 {
   "IsEncrypted": false,
   "Values": {
-     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+     "AzureWebJobsStorage": "DefaultEndpointsProtocol=https;AccountName=nplsstorage123;AccountKey=TZBj3WbKQfgg9tnPnYINn4T9xG7xzy8l3mYPFMoN85Ij4h8XEeF3Pgchwpgyre5SQQr/bkaVQUJO+AStFH8YbA==;EndpointSuffix=core.windows.net",
     "FUNCTIONS_WORKER_RUNTIME": "python",
     "TENANT_ID": "7088f341-cd3e-42d2-afe0-a8b7c54cf54a",
     "CLIENT_ID": "00b7842c-e9ec-4dce-afaf-c7b322015d20",
